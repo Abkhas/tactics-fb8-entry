@@ -2,10 +2,10 @@
 // TILE_W by TILE_H; a terrace step lifts a tile LIFT pixels. The board is
 // centred in the view so a 13x10 valley fills a 1280-wide frame.
 
-export const TILE_W = 96;
-export const TILE_H = 44;
-export const LIFT = 15;
-export const TILE_SIDE = 14;
+export const TILE_W = 112;
+export const TILE_H = 50;
+export const LIFT = 16;
+export const TILE_SIDE = 15;
 
 /** A view: where the board sits on screen. */
 export function makeView(canvasWidth, canvasHeight, { boardWidth = 13, boardHeight = 10, originY = 176 } = {}) {

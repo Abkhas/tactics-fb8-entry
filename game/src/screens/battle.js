@@ -25,7 +25,7 @@ import { tilesInRange } from '../core/grid.js';
 const LAYOUT = {
   rail: { x: 20, y: 74, w: 900, h: 40 },
   endBtn: { x: 932, y: 74, w: 176, h: 40 },
-  boss: { x: 18, y: 124, w: 236, h: 200 },
+  boss: { x: 18, y: 124, w: 236, h: 214 },
   orders: { x: 1018, y: 124, w: 244, h: 300 },
   log: { x: 1018, y: 436, w: 244, h: 118 },
   relay: { x: 18, y: 440, w: 236, h: 128 },
@@ -39,7 +39,7 @@ export function createBattleScreen(canvas, state, { onEnd } = {}) {
   const dpr = canvas.width / WIDTH;
   const view = makeView(WIDTH, HEIGHT, { originY: 168 });
   // The diamond's centre sits at originX + (13 - 10) / 2 * halfW; put that at 640.
-  view.originX = WIDTH / 2 - ((13 - 10) / 2) * (96 / 2);
+  view.originX = WIDTH / 2 - ((13 - 10) / 2) * (view.halfW);
   const ui = {
     selectedId: null,
     hoverId: null,

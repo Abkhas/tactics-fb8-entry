@@ -56,6 +56,10 @@ export function coverShot(seed = 7) {
   if (foes[1]) addStatus(foes[1], 'marked', 2);
   addStatus(squad[0], 'holdline', 2);
 
+  // The drone is already worn down: the aimed shot at 90% is a kill (20 max >= 20).
+  const drone = foes.find((f) => f.template === 'targe');
+  if (drone) drone.hp = 20;
+
   // The boss announces its slam on the exact tiles.
   if (boss) telegraphSlam(state, boss);
 

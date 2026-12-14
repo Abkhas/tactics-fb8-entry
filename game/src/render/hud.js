@@ -103,7 +103,7 @@ export function drawTurnRail(ctx, model, x, y, w) {
   card(ctx, x, y, w, 40, { radius: 8, border: COLORS.line, shadow: false, fill: alpha(COLORS.paper, 0.9) });
   text(ctx, 'TURN ORDER', x + 12, y + 16, { font: FONTS.tiny, fill: COLORS.inkFaint, spacing: 1.4 });
   let cx = x + 12;
-  const chipW = 74;
+  const chipW = 82;
   entries.slice(0, Math.floor((w - 100) / (chipW + 5))).forEach((e, i) => {
     const cy = y + 23;
     const active = e.id === currentId;
@@ -119,7 +119,7 @@ export function drawTurnRail(ctx, model, x, y, w) {
     ctx.arc(cx + 6, cy + 6, 2.6, 0, Math.PI * 2);
     ctx.fillStyle = e.tint;
     ctx.fill();
-    text(ctx, e.name.toUpperCase().slice(0, 8), cx + 12, cy + 7, { font: FONTS.tiny, fill: COLORS.ink, baseline: 'middle' });
+    text(ctx, e.name.toUpperCase().slice(0, 10), cx + 12, cy + 7, { font: FONTS.tiny, fill: COLORS.ink, baseline: 'middle' });
     if (active) chevron(ctx, cx + chipW / 2, y + 20, 4, 'down', COLORS.ink);
     cx += chipW + 5;
     if (i === entries.filter((x2) => x2.side === 'squad').length - 1) {
@@ -225,17 +225,21 @@ export function drawPreviewMath(ctx, model, x, y, w, h) {
   const sum = (str, lx) => text(ctx, str, lx, y + 116, { font: FONTS.monoLarge ?? FONTS.mono, fill: COLORS.ink });
   const part = (str, lx) => text(ctx, str, lx, y + 138, { font: FONTS.mono, fill: COLORS.inkSoft });
 
-  // HIT: the named parts are printed, then the total they add to.
+  // HIT: the named parts are printed, then the total they add to. Zero parts
+  // are left out of both lines, so the sum always reads as the whole.
+  const hitShown = hitParts.filter((p) => p.value !== 0 || p.label === 'base');
   label('HIT', x + 18);
   big(`${hit}%`, x + 18);
-  sum(`= ${hitParts.map((p) => (p.label === 'base' ? `${p.value}` : `${p.value >= 0 ? '+' : ''}${p.value}`)).join(' ')}`, x + 18);
-  part(hitParts.map((p) => p.label).join(' · '), x + 18);
+  sum(`= ${hitShown.map((p) => (p.label === 'base' ? `${p.value}` : `${p.value >= 0 ? '+' : ''}${p.value}`)).join(' ')}`, x + 18);
+  part(hitShown.map((p) => p.label).join(' · '), x + 18);
 
-  // DMG: the weapon range then each bonus, in order.
+  // DMG: the weapon range then each bonus, in order. A part with a floor is
+  // printed as a range; a zero bonus is left out rather than printed as +0.
+  const dmgShown = dmgParts.filter((p, i) => i === 0 || p.value !== 0);
   label('DMG', x + col + 10);
   big(`${min}–${max}`, x + col + 10);
-  sum(`= ${dmgParts.map((p) => (p.label === 'weapon' ? `${p.lo ?? min}–${p.value}` : `${p.value >= 0 ? '+' : ''}${p.value}`)).join(' ')}`, x + col + 10);
-  part(dmgParts.map((p) => p.label).join(' · '), x + col + 10);
+  sum(`= ${dmgShown.map((p) => (p.lo !== undefined ? `${p.lo}–${p.value}` : `${p.value >= 0 ? '+' : ''}${p.value}`)).join(' ')}`, x + col + 10);
+  part(dmgShown.map((p) => p.label).join(' · '), x + col + 10);
 
   // KILL: the max against the target's HP.
   const kx = x + col * 2 + 10;
@@ -307,11 +311,10 @@ export function drawFooterSpec(ctx, counts, width, y) {
     text(ctx, String(n), x, y + 13, { font: FONTS.h3, fill: COLORS.ink });
     const nw = textWidth(ctx, String(n), FONTS.h3);
     text(ctx, label, x + nw + 4, y + 13, { font: FONTS.tiny, fill: COLORS.inkFaint, spacing: 0.6 });
-    x += nw + 4 + textWidth(ctx, label, FONTS.tiny) + 14;
+    x += nw + 4 + textWidth(ctx, label, FONTS.tiny) + 10;
     ctx.fillStyle = COLORS.line;
-    ctx.fillRect(x - 8, y + 6, 1, 9);
+    ctx.fillRect(x - 5, y + 6, 1, 9);
   }
-  text(ctx, 'SIGNALFALL · A TURN-BASED TACTICS CAMPAIGN', width - 20, y + 13, { font: FONTS.tiny, fill: COLORS.inkFaint, align: 'right', spacing: 0.8 });
   ctx.restore();
 }
 

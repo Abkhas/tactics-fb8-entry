@@ -217,7 +217,7 @@ function drawUnit(ctx, view, state, unit, { active = false, target = false, dim 
   const tile = state.board.tiles.find((t) => t.x === unit.x && t.y === unit.y);
   const height = tile?.height ?? 0;
   const p = project(view, unit.x, unit.y, height);
-  const r = unit.kind === 'boss' ? 32 : 22;
+  const r = unit.kind === 'boss' ? 38 : 26;
   const y = p.y - r - 3;
 
   ctx.save();
